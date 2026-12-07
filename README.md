@@ -1,34 +1,47 @@
-# Yas Clinic — Homepage — entire project
+# Yas Clinic — Homepage
 
-This project’s pages, files, and uploads as this browser tab had them at export.
-Anything left out is listed below.
+A static homepage: plain HTML, CSS and JavaScript. No build step, no framework.
 
-## Contents
+```
+index.html              the page
+assets/css/styles.css   all styles, incl. scroll animations
+assets/js/main.js       menu, "How can we care for you?" explorer, interactive line pattern
+assets/img/             photos and logos
+vercel.json             Vercel settings (clean URLs, caching for /assets)
+```
 
-- `ConceptDesertOasis.dc.html`
-- `ConceptLivingCells.dc.html`
-- `ConceptMashrabiya.dc.html`
-- `Main.dc.html`
-- `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
-- `ds/yas-clinic-group/tokens.json`
-- `assets/` — files uploaded to the design (images, fonts, media)
-- `_runtime/` — what runs the pages in a browser; not part of the design
+## Run it locally
 
-## Uploaded files
+Open `index.html` in a browser, or serve the folder:
 
-Images, fonts and media uploaded to the design are written once each under
-`assets/` — 16 in this export — and the exported files refer to them there. A
-reference a script puts together while the page runs (for example
-`"/_blob/" + id`) is not rewritten and does not load from this folder.
+```bash
+npm run dev        # http://localhost:3000  (uses npx serve)
+```
 
-A page in a subfolder may not show an upload that reaches it through a script, a data
-file or an imported component, because those files link to `assets/` from a different folder.
+## Put it on GitHub
 
-## Viewing
+```bash
+git init
+git add .
+git commit -m "Yas Clinic homepage"
+git branch -M main
+git remote add origin https://github.com/<your-org>/yas-clinic-website.git
+git push -u origin main
+```
 
-To view a page, start a local web server in this folder (for example `python3 -I -m http.server`), then open an artboard’s `.dc.html` file through it. Opening the file directly may not work, because some browsers block its scripts.
+## Deploy on Vercel
 
-## Left out of this export
+1. In Vercel, choose **Add New → Project** and import the GitHub repository.
+2. Framework preset: **Other**. Leave Build Command and Output Directory empty (the folder is served as-is).
+3. Click **Deploy**. Every push to `main` redeploys automatically; pull requests get preview URLs.
 
-The export never includes hidden files (files whose names start with a dot) or
-files the editor keeps for its own use.
+Or from the command line: `npx vercel` (preview) and `npx vercel --prod`.
+
+## Editing notes
+
+- **Text and links**: edit `index.html`. All `href="#"` links are placeholders: point them at the real pages (Find a Doctor, Specialties, Health Library, International Patients, booking, etc.).
+- **Care explorer**: the six items are in `index.html` (the list) *and* in the `CARE` array in section 2 of `assets/js/main.js` (the summary card). Keep both in step.
+- **Moving lines**: any `<div class="line-pattern" data-effect="magnet|lean|part|wave" data-tone="light|dark|photo" data-count="40" data-fade="left|right|none">` inside a positioned box becomes an interactive line pattern.
+- **Scroll animations** use CSS scroll-driven animations (`animation-timeline`). Browsers without support show the finished layout; visitors with "reduce motion" on see no animation.
+- **Fonts**: the brand faces (Myriad Pro, Frutiger LT Std, GE SS) are licensed and not included. Add your web-font files and `@font-face` rules at the top of `styles.css`; until then the page falls back to Tahoma.
+- **Images**: photos come from the YCKC brochure and the supplied Dalma Mall photo. Replace files in `assets/img/` with production versions (same names) and confirm usage rights before going live.
